@@ -1,10 +1,13 @@
-// One Pound, One Perfect Banana Cake — make.fun entry.
-// Writes one original classic banana cake recipe to
-// /output/entry.txt. The recipe is built on one pound each
-// of flour, butter, sugar, eggs and very ripe bananas, every
-// amount in pounds and grams, with ordered mixing and baking
-// steps, two variations and three fail-proof tips. The text
-// is 985 characters, inside the gate's 1-1000 range.
+// One-pound banana cake — make.fun entry for
+// u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5.
+// This program writes one original banana cake recipe to
+// /output/entry.txt. The cake is built on a pound of each of
+// five things — flour, butter, sugar, eggs and very ripe
+// bananas — with every amount shown in pounds and in grams.
+// The text leads a beginner through mixing and baking in
+// order, then gives two clearly different variations and
+// three tips that keep the crumb moist, the rise even and
+// the banana taste strong.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY_PATH = "/output/entry.txt";
@@ -18,16 +21,18 @@ Crumb dense, buttery, damp; smells of caramelised banana; banana taste deep, tof
 Variations: 1) Chocolate: 100g dark-chocolate chunks folded through half the batter. 2) Spiced crumble: 50g brown sugar + 30g flour + 30g cold butter rubbed to crumbs with cinnamon on top.
 Tips: 1) Moist crumb: use bananas ripe enough to smell sweet through the skin; underripe bakes dry. 2) Even rise: cream a full 4 min; don't open the oven before 45 min or the middle sinks. 3) Banana flavour: mash, don't blend, so lumps melt into sticky banana pockets in every slice.`;
 
-// Count Unicode code points, not UTF-16 units, so the gate's
-// 1-1000 limit is measured the same way the grader measures it.
+// The gate counts Unicode code points, so spread the string into
+// an array instead of using .length — .length counts UTF-16
+// units, which would disagree with the grader on non-ASCII text.
 function countCodePoints(text) {
   return [...text].length;
 }
 
-// Gate check, done before writing: the recipe must be non-blank
-// UTF-8 text of 1-1000 Unicode code points, name all five
-// one-pound ingredients with pounds and grams, and carry the
-// oven temperature, the bake time and all three tips.
+// Check the recipe before writing anything: it has to fit the
+// 1-1000 character gate, name all five one-pound ingredients in
+// pounds and grams, and carry the oven temperature, the bake
+// window and the three named tips. Failing here means a bad
+// entry never reaches the output file.
 function validateRecipe(recipe) {
   if (recipe.trim().length === 0) {
     throw new Error("Recipe must not be blank.");
@@ -54,3 +59,4 @@ function validateRecipe(recipe) {
 validateRecipe(RECIPE);
 mkdirSync("/output", { recursive: true });
 writeFileSync(ENTRY_PATH, RECIPE, "utf8");
+console.log(`Wrote ${ENTRY_PATH} (${countCodePoints(RECIPE)} characters).`);
