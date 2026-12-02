@@ -49,6 +49,16 @@ function validateRecipe(recipe) {
       `Recipe must name five 1 lb (454g) ingredients, got ${pounds.length}.`,
     );
   }
+  // Counting to five is not enough on its own: the same ingredient
+  // could be pasted five times by mistake and still pass the count.
+  // So check the word right after each "1 lb (454g)" is different
+  // from the others — each pound has to belong to its own ingredient.
+  const labels = [...recipe.matchAll(/1 lb \(454g\) (\w+)/g)].map((m) => m[1]);
+  if (new Set(labels).size !== 5) {
+    throw new Error(
+      `Each 1 lb (454g) amount must name a different ingredient, got: ${labels.join(", ")}.`,
+    );
+  }
   for (const need of ["180C", "55-65 min", "Moist crumb", "Even rise", "Banana flavour"]) {
     if (!recipe.includes(need)) {
       throw new Error(`Recipe is missing required text: ${need}.`);
